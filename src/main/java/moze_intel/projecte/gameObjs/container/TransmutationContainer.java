@@ -141,13 +141,20 @@ public class TransmutationContainer extends Container
 		}
 	}
 
-	private boolean isCalledByNEI() {
+	private static final boolean NEI_PRESENT = cpw.mods.fml.common.Loader.isModLoaded("NotEnoughItems");
+
+	private static boolean isCalledByNEI() {
+		if (!NEI_PRESENT)
+			return false;
+
 		StackTraceElement[] stack = Thread.currentThread().getStackTrace();
 		final int depth = Math.min(stack.length, 13);
-		// 跳过 getStackTrace(), isCalledByNEI(), slotClick()，最多检查 10 层堆栈
-		for (int i = 3; i < depth; i++)
-			if (stack[i].getClassName().startsWith("codechicken.nei"))
+		for (int i = 3; i < depth; i++) {
+			String className = stack[i].getClassName(), methodName = stack[i].getMethodName();
+			if ((className.equals("codechicken.nei.guihook.GuiContainerManager") && methodName.equals("handleSlotClick"))
+				|| className.equals("codechicken.nei.FastTransferManager"))
 				return true;
+		}
 		return false;
 	}
 

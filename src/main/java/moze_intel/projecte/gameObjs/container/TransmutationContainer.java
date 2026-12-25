@@ -81,8 +81,6 @@ public class TransmutationContainer extends Container
 
 	@Override
 	public ItemStack transferStackInSlot(EntityPlayer player, int slotIndex) {
-		if (player.worldObj.isRemote) return null;
-        Transmutation.requireServer(player);
 		Slot slot = getSlot(slotIndex);
 
 		if (slot == null || !slot.getHasStack())
@@ -111,7 +109,7 @@ public class TransmutationContainer extends Container
 			if (count <= 0) return null; // 确保至少能提取1个
 
 			newStack.stackSize = count;
-			if (!transmutationInventory.removeEmc(emc.multiply(count))) return null;
+			if (!player.worldObj.isRemote && !transmutationInventory.removeEmc(emc.multiply(count))) return null;
 			ItemHelper.pushStackInInv(player.inventory, newStack);
 			transmutationInventory.updateOutputs();
 		}

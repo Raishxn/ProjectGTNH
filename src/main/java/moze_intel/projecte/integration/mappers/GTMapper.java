@@ -66,8 +66,8 @@ public class GTMapper extends AbstractIntegrationMapper {
 		/* 板材切割机: 2(可能有编程电路)+1(忽略) -> 4(1) */
 		processGTRecipeMapIgnoreFluid(RecipeMaps.cutterRecipes);
 
-		/* 食材切片机: 1(s)(+刀刃) -> 1(s) */
-		processGTRecipeMapIgnoreFluid(RecipeMaps.slicerRecipes);
+		/* 食材切片机: 1(s)(+刀刃) -> 1(s) — removed in GT5 5.09.54 (GTNH 2.9.3) */
+		//processGTRecipeMapIgnoreFluid(RecipeMaps.slicerRecipes);
 
 		/* 压模机: 2(可能有模具/模头/铸模) -> 1
 		 * 匠魂部件压模: 1(+铸模/铸件) -> 1 */
@@ -83,7 +83,7 @@ public class GTMapper extends AbstractIntegrationMapper {
 		processAllCategory(RecipeMaps.polarizerRecipes);
 
 		/* 流体灌装机: 1 -> 1+1 或 1+1 -> 1, 仅处理 1+1 -> 1 */
-		processAllCategory(RecipeMaps.fluidCannerRecipes);
+		processAllCategory(RecipeMaps.cannerRecipes);
 
 		/* 装配线: 16+4(+研究结果) -> 1 */
 		processAllCategory(RecipeMaps.assemblylineVisualRecipes);
@@ -274,8 +274,8 @@ public class GTMapper extends AbstractIntegrationMapper {
 	}
 
 	private boolean doGTRecipeNeedMultiply(GTRecipe gtre) {
-		if (gtre.mChances != null)
-			for (int ch : gtre.mChances)
+		if (gtre.mOutputChances != null)
+			for (int ch : gtre.mOutputChances)
 				if (ch != 10000) return true;
 		return false;
 	}

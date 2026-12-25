@@ -10,7 +10,7 @@ import net.minecraft.world.World;
 public final class ItemEMCTransmutationPattern extends Item implements ICraftingPatternItem {
     public ItemEMCTransmutationPattern() {
         setUnlocalizedName("pe_emc_transmutation_pattern");
-        setTextureName("projecte:transmute");
+        setTextureName("projecte:transmute_tablet");
         setMaxStackSize(1);
     }
     @Override public ICraftingPatternDetails getPatternForItem(ItemStack stack, World world) {

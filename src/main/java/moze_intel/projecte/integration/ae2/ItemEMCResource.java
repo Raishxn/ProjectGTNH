@@ -16,7 +16,7 @@ public final class ItemEMCResource extends Item {
     public static final int MAX_TIERS = 32;
     public ItemEMCResource() {
         setUnlocalizedName("pe_emc_resource");
-        setTextureName("projecte:transmute");
+        setTextureName("projecte:covalence_dust/high");
         // No creative tab or recipe: resources are withdrawn against real EMC.
         setMaxStackSize(64);
     }

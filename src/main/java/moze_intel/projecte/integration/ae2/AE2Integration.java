@@ -77,7 +77,7 @@ public final class AE2Integration {
     public static void initRecipes() {
         // Resolve the AE2 ingredient by registry name rather than assuming a modern definition API.
         ItemStack processor = GameRegistry.findItemStack("appliedenergistics2", "item.ItemMultiMaterial", 1);
-        if (processor == null) throw new IllegalStateException("AE2 695 material registry entry not found");
+        if (processor == null) throw new IllegalStateException("AE2 material registry entry not found");
         processor.setItemDamage(43); // Formation core; verified against local MaterialType.
         GameRegistry.addShapedRecipe(new ItemStack(blockMEEMCLink), "IPI", "MTM", "IPI",
             'I', Items.iron_ingot, 'P', processor, 'M', new ItemStack(ObjHandler.matter, 1, 0),

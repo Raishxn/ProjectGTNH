@@ -433,7 +433,7 @@ pe.ae2.priority=Priority
 item.pe_emc_resource.name=EMC Resource
 item.pe_emc_transmutation_pattern.name=EMC Transmutation Pattern
 pe.ae2.resource_unit=Tier %s: %s EMC per unit
-pe.ae2.resource_bridge=AE2 695 resource bridge; withdrawn from player EMC.
+pe.ae2.resource_bridge=AE2 EMC resource bridge; withdrawn from player EMC.
 
 # AppliedE core hardening v3
 item.pe_emc_recovery_bundle.name=EMC Output Recovery Bundle
@@ -444,3 +444,79 @@ pe.ae2.recovery_rejected=Recovery refused: check owner, world, receipt state, em
 pe.ae2.recovery_legacy=Legacy unverified bundle: preserve it for operator review; no automatic redemption.
 
 # AppliedE persistent recovery v4
+
+# Missing item translations (GTNH / Project Expansion ports)
+item.pe_arcane_transmutation_tablet.name=Arcane Transmutation Tablet
+item.pe_emc_builders_wand.name=EMC Builder's Wand
+item.pe_infinite_fuel.name="Infinite" Fuel
+item.pe_infinite_steak.name="Infinite" Steak
+item.pe_fire_projectile.name=Fire Projectile
+item.pe_wind_projectile.name=Wind Projectile
+
+# Expansion Stars
+item.pe_magnum_star_1.name=Magnum Star Ein
+item.pe_magnum_star_2.name=Magnum Star Zwei
+item.pe_magnum_star_3.name=Magnum Star Drei
+item.pe_magnum_star_4.name=Magnum Star Vier
+item.pe_magnum_star_5.name=Magnum Star Sphere
+item.pe_magnum_star_6.name=Magnum Star Omega
+item.pe_colossal_star_1.name=Colossal Star Ein
+item.pe_colossal_star_2.name=Colossal Star Zwei
+item.pe_colossal_star_3.name=Colossal Star Drei
+item.pe_colossal_star_4.name=Colossal Star Vier
+item.pe_colossal_star_5.name=Colossal Star Sphere
+item.pe_colossal_star_6.name=Colossal Star Omega
+item.pe_gargantuan_star_1.name=Gargantuan Star Ein
+item.pe_gargantuan_star_2.name=Gargantuan Star Zwei
+item.pe_gargantuan_star_3.name=Gargantuan Star Drei
+item.pe_gargantuan_star_4.name=Gargantuan Star Vier
+item.pe_gargantuan_star_5.name=Gargantuan Star Sphere
+item.pe_gargantuan_star_6.name=Gargantuan Star Omega
+
+# Achievements
+achievement.pe_phil_stone=An Alchemist's Best Friend!
+achievement.pe_phil_stone.desc=Begin your alchemical journey with a Philosopher's Stone!
+achievement.pe_alch_chest=Storage Upgrade!
+achievement.pe_alch_chest.desc=A "small" chest upgrade.
+achievement.pe_alch_bag=Pocket Storage!
+achievement.pe_alch_bag.desc=All the wonder of an Alchemical Chest, on the go.
+achievement.pe_transmutation=Transmute This Into That!
+achievement.pe_transmutation.desc=The beginning is the end.
+achievement.pe_condenser=Condense the World!
+achievement.pe_condenser.desc=More diamonds!
+achievement.pe_collector=The Power of the Sun!
+achievement.pe_collector.desc=Now the fun begins!
+achievement.pe_relay=Power Flowers!
+achievement.pe_relay.desc=Place next to Collectors to boost EMC output!
+achievement.pe_portable_transmutation=Transmutation on the Go!
+achievement.pe_portable_transmutation.desc=And you thought things couldn't get better!
+achievement.pe_dark_matter=All That Matters!
+achievement.pe_dark_matter.desc=It looks... weird...
+achievement.pe_red_matter=Even Better Matter!
+achievement.pe_red_matter.desc=The space-time continuum may be broken.
+achievement.pe_dm_block=A Block That Matters!
+achievement.pe_dm_block.desc=Stuffing Dark Matter together is a great idea!
+achievement.pe_rm_block=Red and Shiny!
+achievement.pe_rm_block.desc=Now you're getting somewhere!
+achievement.pe_dm_furnace=Hot Matter!
+achievement.pe_dm_furnace.desc=A furnace made of Dark Matter is even better!
+achievement.pe_rm_furnace=Even Hotter Matter!
+achievement.pe_rm_furnace.desc=Now you're cooking at light speed!
+achievement.pe_dm_pick=Using Matter on Matter!
+achievement.pe_dm_pick.desc=Because why not?
+achievement.pe_rm_pick=Is This Thing Safe?
+achievement.pe_rm_pick.desc=Probably not!
+achievement.pe_klein=EMC Batteries!
+achievement.pe_klein.desc=Storing EMC for a rainy day!
+achievement.pe_klein_big=BIG EMC Batteries!
+achievement.pe_klein_big.desc=Holding the universe in your pocket!
+
+# Tinkers' Construct traits
+tic.trait.pe.gengu=Alchemical Root
+tic.trait.pe.feixian=Ascension
+tic.trait.pe.zhifu=Matter Bound I
+tic.trait.pe.zhifu2=Matter Bound II
+tic.trait.pe.zhuzai=Dominion I
+tic.trait.pe.zhuzai2=Dominion II
+tic.trait.pe.forgotten.dm=Forgotten Dark Matter
+tic.trait.pe.forgotten.rm=Forgotten Red Matter

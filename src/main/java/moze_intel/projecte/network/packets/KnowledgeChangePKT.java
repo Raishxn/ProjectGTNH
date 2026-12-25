@@ -38,10 +38,13 @@ public class KnowledgeChangePKT implements IMessage {
 	public static class Handler implements IMessageHandler<KnowledgeChangePKT, IMessage> {
 		@Override
 		public IMessage onMessage(final KnowledgeChangePKT message, MessageContext ctx) {
-			if (message.isRemove)
-				Transmutation.removeKnowledge(message.stack, PECore.proxy.getClientPlayer());
-			else
-				Transmutation.addKnowledge(message.stack, PECore.proxy.getClientPlayer());
+			moze_intel.projecte.network.ClientEMCUpdates.enqueue(() -> {
+				if (message.isRemove)
+					Transmutation.removeKnowledge(message.stack, PECore.proxy.getClientPlayer());
+				else
+					Transmutation.addKnowledge(message.stack, PECore.proxy.getClientPlayer());
+				PECore.proxy.getClientTransmutationProps().refreshClientInventory();
+			});
 			PELogger.logDebug("** RECEIVED KNOWLEDGE CHANGE DATA CLIENTSIDE **");
 			return null;
 		}

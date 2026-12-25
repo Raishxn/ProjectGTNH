@@ -145,7 +145,7 @@ public class TransmutationContainer extends Container
 
 	private boolean isCalledByNEI() {
 		StackTraceElement[] stack = Thread.currentThread().getStackTrace();
-		final int depth = Math.max(stack.length, 13);
+		final int depth = Math.min(stack.length, 13);
 		// 跳过 getStackTrace(), isCalledByNEI(), slotClick()，最多检查 10 层堆栈
 		for (int i = 3; i < depth; i++)
 			if (stack[i].getClassName().startsWith("codechicken.nei"))

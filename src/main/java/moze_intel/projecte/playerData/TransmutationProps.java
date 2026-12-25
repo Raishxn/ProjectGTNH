@@ -93,7 +93,7 @@ public class TransmutationProps implements IExtendedEntityProperties {
         refreshClientInventory();
     }
 
-    private void refreshClientInventory() {
+    public void refreshClientInventory() {
         if (player.openContainer instanceof moze_intel.projecte.gameObjs.container.TransmutationContainer) {
             moze_intel.projecte.gameObjs.container.inventory.TransmutationInventory inv =
                 ((moze_intel.projecte.gameObjs.container.TransmutationContainer) player.openContainer).transmutationInventory;

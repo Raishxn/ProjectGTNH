@@ -122,6 +122,7 @@ public class SimpleGraphMapper<T, V extends Comparable<V>> extends MappingCollec
 		Queue<T> workQueue = new ArrayDeque<>(values.keySet());
 		Set<T> inQueue = new HashSet<>(values.keySet());
         Map<T, Integer> relaxationCounts = new HashMap<>();
+        Set<T> nonConverging = new HashSet<>();
 
 		while (!workQueue.isEmpty()) {
 			T item = workQueue.poll();
@@ -129,7 +130,7 @@ public class SimpleGraphMapper<T, V extends Comparable<V>> extends MappingCollec
 
 			for (Conversion conv : getUsesFor(item)) {
 				// 如果在 valueBefore 中存在，代表是被锁定或配置强行覆写的 EMC 值，跳过更新
-				if (valueBefore.containsKey(conv.output))
+				if (valueBefore.containsKey(conv.output) || nonConverging.contains(conv.output))
 					continue;
 				if (overwriteConversion.containsKey(conv.output) && overwriteConversion.get(conv.output) != conv)
 					continue;
@@ -145,8 +146,12 @@ public class SimpleGraphMapper<T, V extends Comparable<V>> extends MappingCollec
                 if (arithmetic instanceof moze_intel.projecte.emc.arithmetics.ExactEMCArithmetic) {
                     int updates = relaxationCounts.getOrDefault(conv.output, 0) + 1;
                     relaxationCounts.put(conv.output, updates);
-                    if (updates > 1024) throw new IllegalStateException(
-                        "Exact EMC mapping did not converge for " + conv.output + "; inspect decreasing recipe cycles");
+                    if (updates > 128) {
+                        PELogger.logWarn("Exact EMC mapping did not converge for %s (decreasing recipe cycle); breaking cycle and clearing EMC.", conv.output);
+                        nonConverging.add(conv.output);
+                        values.put(conv.output, ZERO);
+                        continue;
+                    }
                 }
 				values.put(conv.output, convVal);
 				if (inQueue.contains(conv.output)) // 拦截重复入队
